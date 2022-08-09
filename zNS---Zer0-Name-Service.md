@@ -1,0 +1,59 @@
+# Zer0 Name Service (zNS)
+
+The Zer0 Name Service is a hierarchal NFT based domain naming system.
+
+Each domain in zNS is represented by an ERC721 NFT.
+
+All domains in zNS must be children of another domain (except for the root domain `0://`.)
+
+**Network domains** are those which are direct children of the root domain, ie `0://wilder` would be a *network domain*.
+
+## Domain Hierarchy
+
+You can imagine zNS domains organized in a tree like structure:
+
+![image](https://user-images.githubusercontent.com/3459787/183750520-c560a209-361b-423a-8f49-5968c8de551e.png)
+
+Each domain has a parent (except for the root) and domains may also have children.
+
+## Domain Ownership
+
+Domains are independent of one another, and thus have independent owners.
+
+> Owning the domain `0://wilder` does not mean you own or have control over `0://wilder.wheels` (a subdomain of `0://wilder`.)  
+> ie. The owner of `0://wilder.wheels` may transfer, sell, trade, or perform a variety of other option on their domain without the permission of the owner of `0://wilder`
+
+## Storage of Domains
+
+zNS domains are stored in multiple ERC721 contracts to allow for certain zNS domains to be distinguished from one another via contract address.  
+This pattern is commonly seen on marketplaces such as OpenSea or NFT collection tracking websites which use the contract address which an NFT exists in to distinguish multiple collections.
+
+![image](https://user-images.githubusercontent.com/3459787/183751833-72cf6e2f-7854-4cbe-bddd-9368030d9962.png)
+
+As such there are multiple **zNS Registrar's** deployed which contain the ERC721 NFT's of zNS domains.
+
+There also exists a single **zNS Hub** which provides utility functions to orchestrate and tie together the multiple zNS Registrars.
+
+### Mapping of zNS Domains to different Smart Contracts
+
+Typically zNS domains are stored in the same smart contract as their sibling zNS domains.
+For instance `0://wilder.wheels` and `0://wilder.craft` would be stored in the same smart contract.
+
+The below diagram illustrates which zNS Registrars (the rectangular containers) zNS domains (the ovals) are stored in.
+
+![image](https://user-images.githubusercontent.com/3459787/183753309-81942dc5-362c-4917-83e1-9f53a3290e4b.png)
+
+Multiple levels (in depth) of subdomains can be stored in the same smart contract if desired.
+ie. subdomains of a domain can be stored in the same zNS Registrar as the parent domain.
+> For instance in the above diagram you can see that `0://sky.pools`, `0://sky.pools.hot`, and `0://sky.pools.cold` all are stored in the same zNS Registrar.
+
+### Subdomain Registrars
+
+The zNS Registrar which stores the subdomains of a given domain is called a **subdomain registrar**.
+For instance in the above diagram, the `0://wilder Registrar` is the *subdomain registrar* of the `0://wilder` domain.
+By extension, the `0://sky Registrar` is the subdomain registrar of `0://sky.pools`, `0://sky.pools.hot`, and `0://sky.pools.cold` domains.
+
+**All subdomains of a given domain must exist in the same** zNS Registrar.
+You cannot have some subdomains be in one subdomain registrar and other domains in a second subdomain registrar.
+Similarly, you cannot have some subdomains be in the zNS registrar of the parent domain, and other subdomain in a different registrar.
+
