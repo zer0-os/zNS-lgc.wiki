@@ -2,7 +2,7 @@ The Zer0 Name Service is a hierarchal NFT based domain naming system.
 
 # How zNS Works
 
-Each domain in zNS is represented by an ERC721 NFT.
+Each domain in zNS is represented by an ERC721 NFT and has it's own unique identifier known as a *zNA* (Zer0 Name Address) which is a human-readable name (for example `0://wilder.wheels`)
 
 All domains in zNS must be children of another domain (except for the root domain `0://`.)
 
@@ -56,4 +56,6 @@ By extension, the `0://sky Registrar` is the subdomain registrar of `0://sky.poo
 **All subdomains of a given domain must exist in the same** zNS Registrar.
 You cannot have some subdomains be in one subdomain registrar and other domains in a second subdomain registrar.
 Similarly, you cannot have some subdomains be in the zNS registrar of the parent domain, and other subdomain in a different registrar.
+
+# 
 
