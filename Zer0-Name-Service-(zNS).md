@@ -57,5 +57,49 @@ By extension, the `0://sky Registrar` is the subdomain registrar of `0://sky.poo
 You cannot have some subdomains be in one subdomain registrar and other domains in a second subdomain registrar.
 Similarly, you cannot have some subdomains be in the zNS registrar of the parent domain, and other subdomain in a different registrar.
 
-# 
+# What is a zNA
+
+A Zer0 Name Address (zNA) is another word used to describe a single zNS Domain.  
+For instance, `0://wilder.frank` is one zNA while `0://wilder.bob` is another zNA.
+
+"zNA" is interchangeable with "zNS domain" or "domain".
+
+# Data Associated with a zNA
+
+Each zNA has a set of data that is associated with it.
+
+## Information stored on-chain
+
+This data is stored on chain, either in the base ERC721 contract, or in the `DomainRecord` struct.
+
+| Name  | Description |
+| ----- | ----------- |
+| Id    | The id of the zNA |
+| Owner | Who currently owns this zNA |
+| Minter| Who minted this zNA |
+| Metadata Locked | Is the metadata locked |
+| Metadata Locked By | If the metadata is locked, who locked it. |
+| Controller Creator | Which zNS controller created the zNA |
+| Royalty Amount | Requested % royalty should be given to the minter on sales. |
+| Parent Id | The id of the zNA's parent |
+| Subdomain Contract | The address of the zNS Registrar which contains this zNA's children domains. May be null |
+| Domain Group | The id of the domain group this zNA belongs to |
+| Domain Group Index | The index / id of this zNA inside of the domain group |
+| MetadataUri | The metadata URI for the zNA, used only if `Domain Group` is not set |
+
+## Off-chain information
+
+This data must be derived from off-chain events
+
+| Name  | Description |
+| ----- | ----------- |
+| Name  | The name of the zNA, ie `0://wilder.cats` |
+| Label | The label of the zNA, for instance if the zNA is `0://wilder.cats.meow` then the label would be `meow` |
+| Label Hash | The hash of the `Label` |
+
+
+# Domain Locking
+
+*WIP*
+
 
