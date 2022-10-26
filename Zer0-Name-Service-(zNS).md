@@ -100,6 +100,30 @@ This data must be derived from off-chain events
 
 # Domain Locking
 
-*WIP*
+Some attributes of a Domain can be locked, preventing them from being changed.
+When a domain is locked, only the user that locked the domain can unlock the domain.
+To unlock a domain a user must also own the domain.
+
+When a domain is locked the following attributes cannot be changed:
+
+- Metadata Uri
+- Royalty Amount
+
+# Deployment Process
+
+To deploy zNS the following steps must be taken:
+
+1. Deploy a zNS Registrar Proxy Beacon
+1. Deploy a zNS Hub
+1. Deploy the initial (root) zNS Registrar
+1. Add the root zNS Registrar to the zNS Hub
+
+You can find a script that does this process here: https://github.com/zer0-os/zNS/blob/master/scripts/v1.1/deploy-v1.1.ts
+
+# Associated Infrastructure
+
+There is a zNS Subgraph (https://github.com/zer0-os/zNS-subgraph) which is being deprecated in favor of the data store.
+
+
 
 
