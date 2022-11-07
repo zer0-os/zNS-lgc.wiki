@@ -124,6 +124,21 @@ You can find a script that does this process here: https://github.com/zer0-os/zN
 
 There is a zNS Subgraph (https://github.com/zer0-os/zNS-subgraph) which is being deprecated in favor of the data store.
 
+# Pitfalls, Known Issues, and Warnings
+
+## Contract Size
+
+zNS is a complex system and as such contains quite a bit of code.
+Ethereum Mainnet smart contracts can only be 24KB in size, which the zNS Registrar contract has just about hit.
+This could be solved possible by delegating more zNS functionality to auxiliary smart contracts, such as royalty management.
+Additionally the code could be refactored and some utility functionality removed.
+
+## Stack Depth when creating domains
+
+The code to create new domains is somewhat frail.
+Due to the introduction of the zNS Hub, desired backward compatibility, and singular transaction with high gas efficiency when minting new domains, the code is pretty frail.
+Additions of new stack variables (either through declaration or function parameters) could result in a stack too deep compiler error.
+There is no easy work around to this, and defaults, or the requirement of multiple transactions to mint may become a necessity in the future.
 
 
 
