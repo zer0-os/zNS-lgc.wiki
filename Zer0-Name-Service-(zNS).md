@@ -178,6 +178,7 @@ event DomainCreated(
 ```
 
 To get a full history of domains created, both versions of the event will need to be parsed.
+The original version of the event is not included in the code due to naming confliction.
 
 ### zNS 1.1 and on
 
@@ -190,5 +191,28 @@ Events in the zNS Hub follow the naming convention `EE<type><version>` where `EE
 
 Anytime an existing event needed to be modified, a new version of that event would be created and used instead.
 The old version of the event would be preserved in the code for backward compatibility in the generated ABI of the smart contract, so that it would be easier to parse those events.
+
+ERC721 events are still emitted on the Registrar contracts so that the zNS Registrar contracts are compliant with the ERC 721 standard.
+
+## Controllers
+
+Only addresses which are marked as `controllers` are allowed to create new zNS domains, domain groups, or modify domain groups.
+Controllers **need to implement their own access control** to prevent users from performing operations that they shouldn't be able to.
+
+For instance a controller that allows users to create subdomains on domains they (the user) owns should have business logic which validates that the calling user owns the parent domain.
+
+## "Legacy/Default" Registrar vs Subdomain Contracts
+
+During the zNS 1.1 upgrade when the concept of "subdomain contracts" was added.
+This allowed for subdomains of a domain to be stored inside of a separate smart contract.
+
+These subdomain contracts are created via the Beacon Proxy pattern, which allows for every subdomain contract to be updated at the same time.
+
+The original zNS Registrar however does not use the Beacon Proxy pattern.
+Instead, it is still a Transparent Proxy, which means that it must be upgraded independently from the subdomain contracts.
+
+Thus to ensure a proper upgrade happens, both the "legacy" registrar and all the subdomain contract registrars must be upgraded.
+
+
 
 
