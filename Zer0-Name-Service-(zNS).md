@@ -140,5 +140,55 @@ Due to the introduction of the zNS Hub, desired backward compatibility, and sing
 Additions of new stack variables (either through declaration or function parameters) could result in a stack too deep compiler error.
 There is no easy work around to this, and defaults, or the requirement of multiple transactions to mint may become a necessity in the future.
 
+## Events
+
+During the evolution of the code base more types of smart contract events were introduced.
+Some existing events needed to be modified, for instance, additional parameters added, or some removed.
+
+### DomainCreated event
+
+During development the event named `DomainCreated` was modified in a way that made event reading very difficult.
+
+Currently the event is
+
+```
+event DomainCreated(
+    uint256 indexed id,
+    string label,
+    uint256 indexed labelHash,
+    uint256 indexed parent,
+    address minter,
+    address controller,
+    string metadataUri,
+    uint256 royaltyAmount
+  );
+```
+
+However it used to be
+
+```
+event DomainCreated(
+    uint256 indexed id,
+    string name,
+    uint256 indexed nameHash,
+    uint256 indexed parent,
+    address minter,
+    address controller
+  );
+```
+
+To get a full history of domains created, both versions of the event will need to be parsed.
+
+### zNS 1.1 and on
+
+After zNS 1.1, which added subdomain contracts to the zNS protocol, many events started to be forwarded to the zNS Hub.  
+
+Since it's difficult to read events from multiple contracts, especially when that number of contracts could grow infinitely, we decided it was better to have all events emitted by a single "hub" similar to other web3 protocols.
+As such many events stopped being emitted from the "original" zNS Registrar and then were emitted by the zNS Hub contract.
+
+Events in the zNS Hub follow the naming convention `EE<type><version>` where `EE` stands for "Event Emitter", `type` is the type of event, and `version` is the version of the event (ie "V1", "V2".)
+
+Anytime an existing event needed to be modified, a new version of that event would be created and used instead.
+The old version of the event would be preserved in the code for backward compatibility in the generated ABI of the smart contract, so that it would be easier to parse those events.
 
 
