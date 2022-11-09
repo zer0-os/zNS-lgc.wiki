@@ -213,6 +213,11 @@ Instead, it is still a Transparent Proxy, which means that it must be upgraded i
 
 Thus to ensure a proper upgrade happens, both the "legacy" registrar and all the subdomain contract registrars must be upgraded.
 
+## Post upgrade operations
 
+A note on when a function needs to be called post upgrade.
+This is easy to do when it's jus the root registrar you need to call a function on (to complete the upgrade process) but it becomes very difficult when you need to call a function on all the subdomain contracts.
+
+Functionality should ideally be written so that calling a function to complete an upgrade isn't required.
 
 
